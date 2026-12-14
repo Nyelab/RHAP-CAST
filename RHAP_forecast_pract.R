@@ -108165,23 +108165,8 @@ pal <- colorNumeric(
 library(htmlwidgets)
 
 AM_plot <- leaflet() %>%
-  addProviderTiles("CartoDB.Positron") %>%
-  onRender("
-    function(el, x) {
-      var map = this;
-      map.on('click', function(e) {
-        L.popup()
-          .setLatLng(e.latlng)
-          .setContent(
-            'Latitude: ' + e.latlng.lat.toFixed(5) +
-            '<br>Longitude: ' + e.latlng.lng.toFixed(5)
-          )
-          .openOn(map);
-      });
-    }
-  ") %>%
+  addProviderTiles(providers$Esri.WorldGrayCanvas) %>%   # no key needed; or just addTiles() for OpenStreetMap
   
-  # grid_sf polygons
   addPolygons(
     data = grid_water,
     fillColor = ~pal(mean_val),
@@ -108192,37 +108177,22 @@ AM_plot <- leaflet() %>%
     popup = ~paste("Encountering probability:", round(mean_val, 3))
   ) %>%
   
-  # restriction area (red)
-  # addPolygons(
-  #   data = restrict_ll,
-  #   fillColor = "red",
-  #   color = "black",
-  #   weight = 1,
-  #   fillOpacity = 0.7
-  # ) %>%
-  
-  # # area_clip outline (thick black)
-  # addPolylines(
-  #   data = area_clip_ll,
-  #   color = "black",
-  #   weight = 3
-  # ) %>%
-  
-  addLegend(
-    pal = pal,
-    values = grid_sf_ll$mean_val,
-    title = htmltools::HTML("Blue = Present <br> Red = Absent")
+  # states drawn explicitly, so they show even if tiles fail
+  addPolygons(
+    data = states_clipped_ll,
+    fillColor = "lightgray",
+    fillOpacity = 1,
+    color = "black",
+    weight = 1,
+    label = ~name
   ) %>%
   
-  addScaleBar(
-    position = "bottomright",
-    options = scaleBarOptions(
-      maxWidth = 350,  # length of scale bar in pixels
-      metric = TRUE,
-      imperial = FALSE,
-      updateWhenIdle = TRUE
-    ) 
-  ) %>%
+  addPolylines(data = atlantic_coast, color = "#1a1a1a", weight = 3, opacity = 1) %>%
+  addLegend(pal = pal, values = grid_sf_ll$mean_val,
+            title = htmltools::HTML("Blue = Present <br> Red = Absent")) %>%
+  addScaleBar(position = "bottomright",
+              options = scaleBarOptions(maxWidth = 350, metric = TRUE, imperial = FALSE)
+  ) %>% 
   onRender("
   function(el, x) {
     var map = this;
@@ -108435,23 +108405,8 @@ pal <- colorNumeric(
 
 
 AH_plot <- leaflet() %>%
-  addProviderTiles("CartoDB.Positron") %>%
-  onRender("
-    function(el, x) {
-      var map = this;
-      map.on('click', function(e) {
-        L.popup()
-          .setLatLng(e.latlng)
-          .setContent(
-            'Latitude: ' + e.latlng.lat.toFixed(5) +
-            '<br>Longitude: ' + e.latlng.lng.toFixed(5)
-          )
-          .openOn(map);
-      });
-    }
-  ") %>%
+  addProviderTiles(providers$Esri.WorldGrayCanvas) %>%   # no key needed; or just addTiles() for OpenStreetMap
   
-  # grid_sf polygons
   addPolygons(
     data = grid_water,
     fillColor = ~pal(mean_val),
@@ -108462,37 +108417,22 @@ AH_plot <- leaflet() %>%
     popup = ~paste("Encountering probability:", round(mean_val, 3))
   ) %>%
   
-  # restriction area (red)
-  # addPolygons(
-  #   data = restrict_ll,
-  #   fillColor = "red",
-  #   color = "black",
-  #   weight = 1,
-  #   fillOpacity = 0.7
-  # ) %>%
-  
-  # area_clip outline (thick black)
-  addPolylines(
-    data = AHarea_clip_ll,
+  # states drawn explicitly, so they show even if tiles fail
+  addPolygons(
+    data = states_clipped_ll,
+    fillColor = "lightgray",
+    fillOpacity = 1,
     color = "black",
-    weight = 3
+    weight = 1,
+    label = ~name
   ) %>%
   
-  addLegend(
-    pal = pal,
-    values = grid_sf_ll$mean_val,
-    title = htmltools::HTML("Blue = Present <br> Red = Absent")
-  ) %>%
-  
-  addScaleBar(
-    position = "bottomright",
-    options = scaleBarOptions(
-      maxWidth = 350,  # length of scale bar in pixels
-      metric = TRUE,
-      imperial = FALSE,
-      updateWhenIdle = TRUE
-    ) 
-  ) %>%
+  addPolylines(data = atlantic_coast, color = "#1a1a1a", weight = 3, opacity = 1) %>%
+  addLegend(pal = pal, values = grid_sf_ll$mean_val,
+            title = htmltools::HTML("Blue = Present <br> Red = Absent")) %>%
+  addScaleBar(position = "bottomright",
+              options = scaleBarOptions(maxWidth = 350, metric = TRUE, imperial = FALSE)
+  ) %>% 
   onRender("
   function(el, x) {
     var map = this;
@@ -108702,23 +108642,8 @@ pal <- colorNumeric(
 
 
 RH_plot <- leaflet() %>%
-  addProviderTiles("CartoDB.Positron") %>%
-  onRender("
-    function(el, x) {
-      var map = this;
-      map.on('click', function(e) {
-        L.popup()
-          .setLatLng(e.latlng)
-          .setContent(
-            'Latitude: ' + e.latlng.lat.toFixed(5) +
-            '<br>Longitude: ' + e.latlng.lng.toFixed(5)
-          )
-          .openOn(map);
-      });
-    }
-  ") %>%
+  addProviderTiles(providers$Esri.WorldGrayCanvas) %>%   # no key needed; or just addTiles() for OpenStreetMap
   
-  # grid_sf polygons
   addPolygons(
     data = grid_water,
     fillColor = ~pal(mean_val),
@@ -108729,37 +108654,22 @@ RH_plot <- leaflet() %>%
     popup = ~paste("Encountering probability:", round(mean_val, 3))
   ) %>%
   
-  # restriction area (red)
-  # addPolygons(
-  #   data = restrict_ll,
-  #   fillColor = "red",
-  #   color = "black",
-  #   weight = 1,
-  #   fillOpacity = 0.7
-  # ) %>%
-  
-  # # area_clip outline (thick black)
-  # addPolylines(
-  #   data = area_clip_ll,
-  #   color = "black",
-  #   weight = 3
-  # ) %>%
-  
-  addLegend(
-    pal = pal,
-    values = grid_sf_ll$mean_val,
-    title = htmltools::HTML("Blue = Present (Avoid) <br> Red = Absent")
+  # states drawn explicitly, so they show even if tiles fail
+  addPolygons(
+    data = states_clipped_ll,
+    fillColor = "lightgray",
+    fillOpacity = 1,
+    color = "black",
+    weight = 1,
+    label = ~name
   ) %>%
   
-  addScaleBar(
-    position = "bottomright",
-    options = scaleBarOptions(
-      maxWidth = 350,  # length of scale bar in pixels
-      metric = TRUE,
-      imperial = FALSE,
-      updateWhenIdle = TRUE
-    ) 
-  )  %>%
+  addPolylines(data = atlantic_coast, color = "#1a1a1a", weight = 3, opacity = 1) %>%
+  addLegend(pal = pal, values = grid_sf_ll$mean_val,
+            title = htmltools::HTML("Blue = Present <br> Red = Absent")) %>%
+  addScaleBar(position = "bottomright",
+              options = scaleBarOptions(maxWidth = 350, metric = TRUE, imperial = FALSE)
+  ) %>% 
   onRender("
   function(el, x) {
     var map = this;
@@ -108925,22 +108835,7 @@ pal <- colorNumeric(
 
 
 AHRH <- leaflet() %>%
-  addProviderTiles("CartoDB.Positron") %>%
-  
-  onRender("
-    function(el, x) {
-      var map = this;
-      map.on('click', function(e) {
-        L.popup()
-          .setLatLng(e.latlng)
-          .setContent(
-            'Latitude: ' + e.latlng.lat.toFixed(5) +
-            '<br>Longitude: ' + e.latlng.lng.toFixed(5)
-          )
-          .openOn(map);
-      });
-    }
-  ") %>%
+  addProviderTiles(providers$Esri.WorldGrayCanvas) %>%   # no API key needed
   
   # grid_sf polygons
   addPolygons(
@@ -108953,6 +108848,17 @@ AHRH <- leaflet() %>%
     popup = ~paste("Encountering Probability:", round(joint_likelihood, 3))
   ) %>%
   
+  # states drawn explicitly so they show regardless of tiles
+  addPolygons(
+    data = states_clipped_ll,
+    fillColor = "lightgray",
+    fillOpacity = 1,
+    color = "black",
+    weight = 1,
+    label = ~name
+  ) %>%
+  
+  # catch cap area outline (thick black)
   addPolylines(
     data = area_clip_ll,
     color = "black",
@@ -108967,13 +108873,6 @@ AHRH <- leaflet() %>%
   #   weight = 1,
   #   fillOpacity = 0.7
   # ) %>%
-  # 
-  # # area_clip outline (thick black)
-  # addPolylines(
-  #   data = area_clip_ll,
-  #   color = "black",
-  #   weight = 3
-  # ) %>%
   
   addLegend(
     pal = pal,
@@ -108984,12 +108883,13 @@ AHRH <- leaflet() %>%
   addScaleBar(
     position = "bottomright",
     options = scaleBarOptions(
-      maxWidth = 350,  # length of scale bar in pixels
+      maxWidth = 350,
       metric = TRUE,
       imperial = FALSE,
       updateWhenIdle = TRUE
     )
-  )  %>%
+  ) %>%
+  
   onRender("
   function(el, x) {
     var map = this;
@@ -109042,7 +108942,7 @@ AHRH <- leaflet() %>%
 
     map.getContainer().appendChild(titleDiv);
   }
-")%>%
+  ") %>%
   
   addPolylines(
     data = atlantic_coast,
@@ -109051,6 +108951,8 @@ AHRH <- leaflet() %>%
     opacity = 1,
     smoothFactor = 1
   )
+
+AHRH
 
 
 library(htmlwidgets)
@@ -109078,7 +108980,7 @@ AMRH1 <- ggplot(AMRH_poly_1219) +
   #geom_sf(data = area_clip, fill = NA, color = "black", linewidth = 1) +
   theme_classic() +
   labs(fill = "Blue = Safe \nRed = Avoid", color = "Presence") +
-  ggtitle("December 12, 2026 to December 18, 2026: Atlantic Mackerel * (1-River Herring)") +
+  ggtitle("December 19, 2026 to December 25, 2026: Atlantic Mackerel * (1-River Herring)") +
   coord_sf(crs = 32619) +
   annotation_north_arrow(location = "tl",
                          which_north = "true",
@@ -109086,7 +108988,7 @@ AMRH1 <- ggplot(AMRH_poly_1219) +
   annotation_scale(location = "br",
                    bar_cols = c("black", "white"))
 
-grid_sf_ll      <- st_transform(AMRH_poly_1212, 4326)
+grid_sf_ll      <- st_transform(AMRH_poly_1219, 4326)
 states_clipped_ll <- st_transform(states_clipped, 4326)
 #restrict_ll     <- st_transform(restrict, 4326)
 area_clip_ll    <- st_transform(area_clip, 4326)
@@ -109145,22 +109047,7 @@ pal <- colorNumeric(
 
 
 AMRH <- leaflet() %>%
-  addProviderTiles("CartoDB.Positron") %>%
-  
-  onRender("
-    function(el, x) {
-      var map = this;
-      map.on('click', function(e) {
-        L.popup()
-          .setLatLng(e.latlng)
-          .setContent(
-            'Latitude: ' + e.latlng.lat.toFixed(5) +
-            '<br>Longitude: ' + e.latlng.lng.toFixed(5)
-          )
-          .openOn(map);
-      });
-    }
-  ") %>%
+  addProviderTiles(providers$Esri.WorldGrayCanvas) %>%   # no API key needed
   
   # grid_sf polygons
   addPolygons(
@@ -109173,6 +109060,23 @@ AMRH <- leaflet() %>%
     popup = ~paste("Encountering Probability:", round(joint_likelihood, 3))
   ) %>%
   
+  # states drawn explicitly so they show regardless of tiles
+  addPolygons(
+    data = states_clipped_ll,
+    fillColor = "lightgray",
+    fillOpacity = 1,
+    color = "black",
+    weight = 1,
+    label = ~name
+  ) %>%
+  
+  # catch cap area outline (thick black)
+  addPolylines(
+    data = area_clip_ll,
+    color = "black",
+    weight = 3
+  ) %>%
+  
   # # restriction area (red)
   # addPolygons(
   #   data = restrict_ll,
@@ -109180,13 +109084,6 @@ AMRH <- leaflet() %>%
   #   color = "black",
   #   weight = 1,
   #   fillOpacity = 0.7
-  # ) %>%
-  # 
-  # # area_clip outline (thick black)
-  # addPolylines(
-  #   data = area_clip_ll,
-  #   color = "black",
-  #   weight = 3
   # ) %>%
   
   addLegend(
@@ -109198,12 +109095,13 @@ AMRH <- leaflet() %>%
   addScaleBar(
     position = "bottomright",
     options = scaleBarOptions(
-      maxWidth = 350,  # length of scale bar in pixels
+      maxWidth = 350,
       metric = TRUE,
       imperial = FALSE,
       updateWhenIdle = TRUE
     )
-  )  %>%
+  ) %>%
+  
   onRender("
   function(el, x) {
     var map = this;
@@ -109256,7 +109154,7 @@ AMRH <- leaflet() %>%
 
     map.getContainer().appendChild(titleDiv);
   }
-")%>%
+  ") %>%
   
   addPolylines(
     data = atlantic_coast,
@@ -109266,17 +109164,18 @@ AMRH <- leaflet() %>%
     smoothFactor = 1
   )
 
+AMRH
 
 
 library(htmlwidgets)
-saveWidget(AMRH, file = "AMRH_1212_1218_map.html", selfcontained = TRUE)
+saveWidget(AMRH, file = "AMRH_1219_1225_map.html", selfcontained = TRUE)
 
 
 
 # saving pdf of plots ----
 library(patchwork)
 
-pdf("forecast_1212_1218.pdf", width = 8, height = 6)
+pdf("forecast_1219_1225.pdf", width = 8, height = 6)
 
 (RH1 + AH1)
 print(AHRH1)
@@ -109369,7 +109268,7 @@ AM1_ci <- ggplot() +
   theme_classic() +
   coord_sf(crs = 32619) +
   labs(fill = "CI width", color = "Presence") +
-  ggtitle("December 12 - December 18: Atlantic Mackerel") 
+  ggtitle("December 19 - December 25: Atlantic Mackerel") 
 #theme(legend.position = "none") +
 # annotation_north_arrow(location = "tl",
 #                        which_north = "true",
@@ -109430,7 +109329,7 @@ AM1_cv <- ggplot() +
   theme_classic() +
   coord_sf(crs = 32619) +
   labs(fill = "CV", color = "Presence") +
-  ggtitle("December 12 - December 18: Atlantic Mackerel") 
+  ggtitle("December 19 - December 25: Atlantic Mackerel") 
 #theme(legend.position = "none") +
 # annotation_north_arrow(location = "tl",
 #                        which_north = "true",
@@ -109515,7 +109414,7 @@ AH1_ci <- ggplot() +
   theme_classic() +
   coord_sf(crs = 32619) +
   labs(fill = "CI width", color = "Presence") +
-  ggtitle("December 12 - December 18: Atlantic Herring") 
+  ggtitle("December 19 - December 25: Atlantic Herring") 
 
 s2s_AHcv <- s2s_df %>% dplyr::select(LON, LAT, cv)
 
@@ -109566,7 +109465,7 @@ AH1_cv <- ggplot() +
   theme_classic() +
   coord_sf(crs = 32619) +
   labs(fill = "CV", color = "Presence") +
-  ggtitle("December 12 - December 18: Atlantic Herring") 
+  ggtitle("December 19 - December 25: Atlantic Herring") 
 
 
 ## RH ---- 
@@ -109646,7 +109545,7 @@ RH1_ci <- ggplot() +
   theme_classic() +
   coord_sf(crs = 32619) +
   labs(fill = "CI width", color = "Presence") +
-  ggtitle("December 12 - December 18: River Herring") 
+  ggtitle("December 19 - December 25: River Herring") 
 
 s2s_RHcv <- s2s_df %>% dplyr::select(LON, LAT, cv)
 
@@ -109697,7 +109596,7 @@ RH1_cv <- ggplot() +
   theme_classic() +
   coord_sf(crs = 32619) +
   labs(fill = "CV", color = "Presence") +
-  ggtitle("December 12 - December 18: River Herring") 
+  ggtitle("December 19 - December 25: River Herring") 
 
 
 
@@ -109713,7 +109612,7 @@ RH1_cv <- ggplot() +
 # saving pdf of plots ----
 library(patchwork)
 
-pdf("forecast_1212_1218_uncertainty.pdf", width = 8, height = 6)
+pdf("forecast_1219_1225_uncertainty.pdf", width = 8, height = 6)
 
 (AM1_ci + AM1_cv)
 (AH1_ci + AH1_cv)
@@ -109746,7 +109645,7 @@ dev.off()
 ### AMRH
 SST_AMRH_list <- readRDS("AMRH_map_list.rds")
 
-SST_AMRH_list[[length(SST_AMRH_list) + 1]] <- AMRH_poly_1212
+SST_AMRH_list[[length(SST_AMRH_list) + 1]] <- AMRH_poly_1219
 
 saveRDS(SST_AMRH_list, "AMRH_map_list.rds")
 
@@ -109754,7 +109653,7 @@ saveRDS(SST_AMRH_list, "AMRH_map_list.rds")
 
 SST_AHRH_list <- readRDS("AHRH_map_list.rds")
 
-SST_AHRH_list[[length(SST_AHRH_list) + 1]] <- AHRH_poly_1212
+SST_AHRH_list[[length(SST_AHRH_list) + 1]] <- AHRH_poly_1219
 
 saveRDS(SST_AHRH_list, "AHRH_map_list.rds")
 
@@ -109763,7 +109662,7 @@ saveRDS(SST_AHRH_list, "AHRH_map_list.rds")
 
 SST_RH_list <- readRDS("RH_map_list.rds")
 
-SST_RH_list[[length(SST_RH_list) + 1]] <- grid_sf_RH_1212
+SST_RH_list[[length(SST_RH_list) + 1]] <- grid_sf_RH_1219
 
 saveRDS(SST_RH_list, "RH_map_list")
 
@@ -109771,7 +109670,7 @@ saveRDS(SST_RH_list, "RH_map_list")
 
 SST_AH_list <- readRDS("AH_map_list.rds")
 
-SST_AH_list[[length(SST_AH_list) + 1]] <- grid_sf_AH_1212
+SST_AH_list[[length(SST_AH_list) + 1]] <- grid_sf_AH_1219
 
 saveRDS(SST_AH_list, "AH_map_list")
 
@@ -109779,7 +109678,7 @@ saveRDS(SST_AH_list, "AH_map_list")
 
 SST_AM_list <- readRDS("AM_map_list.rds")
 
-SST_AM_list[[length(SST_AM_list) + 1]] <- grid_sf_AM_1212
+SST_AM_list[[length(SST_AM_list) + 1]] <- grid_sf_AM_1219
 
 saveRDS(SST_AM_list, "AM_map_list")
 
