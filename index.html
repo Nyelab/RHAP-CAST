@@ -42,43 +42,83 @@
 
         .intro-text {
             font-size: 1.1em;
-            margin-bottom: 40px;
+            margin: 0;
             text-align: left;
         }
 
-        /* Map Container */
-        .map-container {
-            margin-bottom: 30px;
+        /* Forecast map */
+        .map-section {
+            max-width: 1300px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+
+        .map-box {
             display: flex;
             flex-direction: column;
+            background: #ffffff;
+            border: 2px solid #0b2d49;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .map-bar {
+            display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 14px;
+            background: #0b2d49;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: left;
         }
 
-        iframe {
-            width: 100%;
-            max-width: 900px;
-            height: 600px;
-            border: 2px solid #ccc;
-            border-radius: 5px;
-        }
-
-        /* Open Map Button */
-        .download-button {
-            display: inline-block;
-            padding: 15px 30px;
-            background-color: #9CAF88; /* sage */
-            color: white;
-            text-decoration: none;
+        .expand-btn {
+            flex-shrink: 0;
+            padding: 10px 16px;
+            background: #ffffff;
+            color: #0b2d49;
             border: none;
             border-radius: 5px;
-            font-size: 1.2em;
-            font-weight: bold;
-            transition: background-color 0.3s;
-            margin-top: 20px;
+            font: bold 1em Arial, sans-serif;
+            cursor: pointer;
         }
 
-        .download-button:hover {
-            background-color: #8DA878; /* slightly darker sage */
+        .expand-btn:hover { background: #dfe8ef; }
+        .expand-btn:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+
+        .map-box iframe {
+            display: block;
+            width: 100%;
+            height: 75vh;
+            min-height: 560px;
+            border: 0;
+        }
+
+        /* Map filling the whole screen */
+        .map-box.expanded {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            border: 0;
+            border-radius: 0;
+        }
+
+        .map-box.expanded iframe {
+            flex: 1;
+            height: auto;
+            min-height: 0;
+        }
+
+        body.map-open { overflow: hidden; }
+
+        .video-container iframe {
+            width: 100%;
+            max-width: 900px;
+            height: 500px;
+            border: 0;
+            margin: 30px 0;
         }
 
         /* Footer */
@@ -88,133 +128,21 @@
             border-top: 1px solid #eee;
             font-size: 0.9em;
         }
-	/* Tab buttons */
-  	.tab-btn {
-   	   background: #9CAF88; /* sage */
-   	   color: white;
-   	   padding: 8px 15px;
-    	   text-decoration: none;
-    	   border-radius: 8px;
-   	   font-weight: bold;
-  }
-  	.tab-btn:hover {
-    	   background: #8DA878; /* slightly darker sage */
-  }
 
+        /* Tab buttons */
+        .tab-btn {
+            background: #9CAF88; /* sage */
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
 
- 	.hidden {
-    	  display: none;
-  }
+        .tab-btn:hover { background: #8DA878; }
 
-  	.toggle-btn {
-  	  display: inline-block;
-   	 padding: 12px 25px;
-   	 background-color: #9CAF88;
-    	color: white;
-    border: none;
-    border-radius: 5px;
-    font-size: 1.1em;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 15px 0;
-  }
-
-  .toggle-btn:hover {
-    background-color: #8DA878;
-}
-
-/* Small preview images above maps */
-.preview-row {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.preview-row img {
-    width: 50%;          /* slightly smaller than map width */
-    max-width: 420px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-}
-
-.map-wrapper {
-    position: relative;
-}
-
-.expand-map {
-    position: absolute;
-    top: 10px;
-    right: 110px;
-    background: white;
-    color: black;
-    padding: 8px 10px;
-    border-radius: 4px;
-    text-decoration: none;
-    font-size: 18px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-}
-
-.expand-map:hover {
-    background: #f2f2f2;
-}
-
-.species-info {
-    border-top: 2px solid #ccc;   /* Horizontal line */
-    margin-top: 30px;             /* Space above the line */
-    padding-top: 20px;            /* Space between line and text */
-}
-
-.intro-heading {
-    display: block;               /* Put on its own line */
-    text-align: center;           /* Center it */
-    font-size: inherit;           /* Keep same size as the paragraph */
-    margin-bottom: 10px;          /* Space before the rest of the text */
-}
-
-.species-info {
-    border-top: 3px solid #003366;
-    margin-top: 30px;
-    padding-top: 20px;
-}
-
-.AHRH-section {
-    background: #eef6ff;      /* very light blue */
-    border: 1px solid #c7ddf5;
-    border-radius: 12px;
-    padding: 30px;
-    margin: 30px auto;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-}
-
-.AMRH-section {
-    background: #eef8f0;      /* very light green */
-    border: 1px solid #cde7d1;
-    border-radius: 12px;
-    padding: 30px;
-    margin: 30px auto;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-}
-
-.AHRH-section h2{
-    background:#003366;
-    color:white;
-    margin:-30px -30px 25px -30px;
-    padding:18px;
-    border-radius:12px 12px 0 0;
-    text-align:center;
-}
-.AMRH-section h2{
-    background:#003366;
-    color:white;
-    margin:-30px -30px 25px -30px;
-    padding:18px;
-    border-radius:12px 12px 0 0;
-    text-align:center;
-}
+        textarea { max-width: 100%; box-sizing: border-box; }
     </style>
-</head>
-
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LTJ42BDL0C"></script>
 <script>
@@ -224,23 +152,12 @@
 
   gtag('config', 'G-LTJ42BDL0C');
 </script>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    window.toggleMap = function (id) {
-      var el = document.getElementById(id);
-      if (!el) {
-        alert("Map container not found: " + id);
-        return;
-      }
-      el.style.display = el.style.display === "none" ? "block" : "none";
-    };
-  });
-</script>
+</head>
 <body>
 
 <nav style="background:#eee; padding:10px; display:flex; gap:15px;">
   <a href="index.html" class="tab-btn">Current forecasts</a>
-  <a href="pastforecasts.html" class="tab-btn">Past forecasts</a>
+  <a href="pastforecasts.html" class="tab-btn">2026 forecasts</a>
 </nav>
 
     <header class="header-section">
@@ -248,182 +165,25 @@
         <p>RIVER HERRING AVOIDANCE PROGRAM FORECAST</p>
     </header>
 
-    <main class="content-section">
-        <p class="intro-text">
-
-The River Herring Avoidance Program Forecast (RHAPCAST) maps identify areas to encounter target species (Atlantic herring or Atlantic mackerel) and avoid encountering river herring bycatch. Forecasts are provided about one week in advance to help you plan. Look for a new forecast each Monday! 
-
-The model uses historical presence-absence data from NMFS trawl surveys, historical environmnetal data, and forecasted sea surface temperature data to predict where we expect the relevant species to be distributed a particular week.
-        </p>
-	<div class="map-container">
-   	 <div class="preview-row">
-       		 <img src="RHAPCAST_infographic.png"
-            		 alt="Map"
-             		style="width:1200px; max-width:100%; height:auto;">
-    	</div>
-
-
-<div class = "AHRH-section">	</a>
-
-        <h2> December 26, 2026 to January 1, 2027 forecast to catch Atlantic herring and avoid river herring </h2>
-
-	<div class="content-section">
-        <p class="intro-text">
-
-		<strong>The blue areas on the map (Avoid river herring and catch Atlantic herring map) show places where Atlantic herring are likely to be present and where river herring are likely to be absent.</strong> The red and brown areas show places where river herring are likely to be present or where Atlantic herring are likely to be absent. <strong> We recommend going to the blue areas. </strong> Click on the map for more information on the exact encounter probability, and spatial coordinates can be found at the bottom left of the map. A grid cell is approximately 130 km<sup>2</sup> (height ~ 9 km and width ~ 14 km). Please refer to state and federal regulations for any restrictions.
-        </p>
-
-    	<div class="map-wrapper">
-
-            <!-- Interactive Map -->
-            <iframe src="AHRH_1226_0101_map.html" title="Forecast Map"></iframe>
-            <p style="font-size: 0.9em; margin-top: 10px;">
-                (Interactive map — zoom & explore!)
+    <main>
+        <div class="content-section">
+            <p class="intro-text">
+                This map shows where we expect to find Atlantic herring, Atlantic mackerel, river herring and shad catch-per-unit-effort (CPUE) for the week shown. It opens on Atlantic herring; use the menu on the left to change layers. To compare a target species with bycatch, <strong>untick Atlantic herring and tick one &ldquo;Overlap&rdquo; layer: blue means more of the target species, red means more bycatch, and purple means similar amounts.</strong> Fainter color means less fish overall. Tap or click the map for predicted catch rates. New forecasts are posted each Monday. Please check state and federal regulations for any restrictions.
             </p>
-
-            <a href="AHRH_1226_0101_map.html" target="_blank" class="expand-map">
-               ⛶
-            </a>
         </div>
 
-<div class="species-info">
-    <p class="intro-text">
-        <strong class="intro-heading">Individual maps of each species.</strong>
-        Blue areas show places where the species are present and red/brown areas show where the species are absent. Click on tabs for maps! Please refer to state and federal regulations for any restrictions.
-    </p>
-</div>
-
-<button class="toggle-btn" onclick="toggleMap('rh-map')">
-  View River Herring Map
-</button>
-
-<div id="rh-map" style="display:none;">
-
-  <p class="intro-text">
-    This map highlights where river herring are distributed (blue) and areas where they are absent (brown/red).
-  </p>
-
-  <div class="map-container">
-    <iframe src="RH_1226_0101_map.html" title="River Herring Distribution Map"></iframe>
-    <p style="font-size: 0.9em; margin-top: 10px;">
-      (Interactive map — zoom & explore!)
-    </p>
-
-    <a href="RH_1226_0101_map.html" target="_blank" class="download-button">
-      December 26, 2026 to January 1, 2027 River Herring Map
-    </a>
-  </div>
-
-</div>
-
- 
-<button class="toggle-btn" onclick="toggleMap('ah-map')">
-  View Atlantic Herring Map
-</button>
-
-<div id="ah-map" style="display:none;">
-
-  <p class="intro-text">
-     This map highlights where Atlantic herring are distributed (blue) and areas where they are absent (brown/red).
-  </p>
-
-  <div class="map-container">
-    <iframe src="AH_1226_0101_map.html" title="Atlantic Herring Encounter Map"></iframe>
-    <p style="font-size: 0.9em; margin-top: 10px;">
-      (Interactive map — zoom & explore!)
-    </p>
-
-    <a href="AH_1226_0101_map.html" target="_blank" class="download-button">
-      December 26, 2026 to January 1, 2027 Atlantic Herring Map
-    </a>
-  </div>
-</div>
-</div>
-</div>
-
-<div class = "AMRH-section">
-
- 	<h2> December 26, 2026 to January 1, 2027 Forecast to catch Atlantic mackerel and avoid river herring </h2>
-
-	<div class="content-section">
-        <p class="intro-text">
-		<strong>The blue areas on the map (Avoid river herring and catch Atlantic mackerel map) show places where Atlantic mackerel are likely to be present and where river herring are likely to be absent.</strong> The red and brown areas show places where river herring are likely to be present or where Atlantic mackerel are likely to be absent. <strong> We recommend going to the blue areas. </strong> Click on the map for more information on the exact encounter probability, and spatial coordinates can be found at the bottom left of the map. A grid cell is approximately 130 km<sup>2</sup> (height ~ 9 km and width ~ 14 km). Please refer to state and federal regulations for any restrictions.
-        </p>
-
-
-    	<div class="map-wrapper">
-
-            <!-- Interactive Map -->
-            <iframe src="AMRH_1226_0101_map.html" title="Forecast Map"></iframe>
-            <p style="font-size: 0.9em; margin-top: 10px;">
-                (Interactive map — zoom & explore!)
-            </p>
-
-            <a href="AMRH_1226_0101_map.html" target="_blank" class="expand-map">
-           	 ⛶
-            </a>
-        </div>
-
-
-<div class="species-info">
-    <p class="intro-text">
-        <strong class="intro-heading">Individual maps of each species.</strong>
-        Blue areas show places where the species are present and red/brown areas show where the species are absent. Click on tabs for maps! Please refer to state and federal regulations for any restrictions.
-    </p>
-</div>
-
-
-<button class="toggle-btn" onclick="toggleMap('rh-map2')">
-  View River Herring Map
-</button>
-
-<div id="rh-map2" style="display:none;">
-
-  <p class="intro-text">
-    This map highlights where river herring are distributed (blue) and areas where they are absent (brown/red).
-  </p>
-
-  <div class="map-container">
-    <iframe src="RH_1226_0101_map.html" title="River Herring Distribution Map"></iframe>
-    <p style="font-size: 0.9em; margin-top: 10px;">
-      (Interactive map — zoom & explore!)
-    </p>
-
-    <a href="RH_1226_0101_map.html" target="_blank" class="download-button">
-      December 26, 2026 to January 1, 2027 River Herring Map
-    </a>
-  </div>
-
-</div> 
-
-
-<button class="toggle-btn" onclick="toggleMap('am-map')">
-  View Atlantic Mackerel Map
-</button>
-
-<div id="am-map" style="display:none;">
-
-  <p class="intro-text">
-  This map highlights where Atlantic mackerel are distributed (blue) and areas where they are absent (brown/red).
-
-  </p>
-
-  <div class="map-container">
-    <iframe src="AM_1226_0101_map.html" title="Atlantic Mackerel Encounter Map"></iframe>
-    <p style="font-size: 0.9em; margin-top: 10px;">
-      (Interactive map — zoom & explore!)
-    </p>
-
-    <a href="AM_1226_0101_map.html" target="_blank" class="download-button">
-      December 26, 2026 to January 1, 2027 Atlantic Mackerel Map
-    </a>
-  </div>
-
-</div>
-
-    </div>
-</div>
-</div>
+        <section class="map-section">
+            <div class="map-box" id="map-box">
+                <div class="map-bar">
+                    <!-- UPDATE EACH WEEK: forecast dates -->
+                    <span>Forecast: January 2 - 8, 2026</span>
+                    <button type="button" class="expand-btn" id="expand-btn">&#x26F6; Expand map</button>
+                </div>
+                <!-- UPDATE EACH WEEK: map file name -->
+                <iframe src="AllSpecies_overlap_layers_0102_0108_fit54_map.html" title="Interactive forecast map" allowfullscreen></iframe>
+            </div>
+        </section>
+    </main>
 
 <div class="content-section">
   <h2>Feedback / Questions</h2>
@@ -455,24 +215,42 @@ The model uses historical presence-absence data from NMFS trawl surveys, histori
     <button type="submit" class="tab-btn">Submit</button>
   </form>
 
-</div>
-
-	<a href="forecast_1226_0101.pdf" target="_blank"> Download forecast maps: 12/26 - 01/01</a><br>
-
-	<a href="RHAPCAST_model_background.pdf" target="_blank"> Download background information of RHAP CAST models</a>
-
-<div class="video-container">
-    <iframe
-        src="https://www.youtube.com/embed/HRbPpgLfND8"
-        title="YouTube video"
-        frameborder="0"
-        allowfullscreen>
-    </iframe>
-</div>
 
     <footer class="footer-section">
         Brought to you by <a href="https://nye.unc.edu/" target="_blank">Nye Lab at UNC</a>
     </footer>
+
+<script>
+  // Expand map: covers the page, and uses true full screen where the browser allows it
+  // (iPhones don't, so there the map simply fills the browser window).
+  (function () {
+    var box = document.getElementById('map-box');
+    var btn = document.getElementById('expand-btn');
+
+    function show(open) {
+      box.classList.toggle('expanded', open);
+      document.body.classList.toggle('map-open', open);
+      btn.innerHTML = open ? '&#x2715; Close full screen' : '&#x26F6; Expand map';
+    }
+
+    btn.addEventListener('click', function () {
+      var open = !box.classList.contains('expanded');
+      show(open);
+      if (open && box.requestFullscreen) {
+        box.requestFullscreen().catch(function () {});
+      } else if (!open && document.fullscreenElement) {
+        document.exitFullscreen();
+      }
+    });
+
+    document.addEventListener('fullscreenchange', function () {
+      if (!document.fullscreenElement) show(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') show(false);
+    });
+  })();
+</script>
 
 </body>
 </html>
